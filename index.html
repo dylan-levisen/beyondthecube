@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond the Cube: A Virtual Companion to Sound by Design</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<main id="track">
+
+<section class="slide title" aria-label="Title">
+<div class="titlebox">
+<h1 tabindex="-1">Beyond the Cube</h1>
+<p class="sub">A virtual companion to <em>Sound by Design</em></p>
+<p class="meta">Canada Science and Technology Museum, Ottawa<br>Exhibition curated by Dr. Tom Everrett</p>
+<button class="begin" data-next>Begin</button>
+</div>
+</section>
+
+<section class="slide" aria-label="The Quiet Cube">
+<div class="panel"><div class="box">
+<h2 tabindex="-1">The Quiet Cube</h2>
+<p>Put on headphones, turn on your microphone and speak. The meter shows how loud you are. The buttons change the room you are in.</p>
+<div class="modes" role="group" aria-label="Space">
+<button data-mode="chamber" aria-pressed="true">Chamber</button>
+<button data-mode="room" aria-pressed="false">Room</button>
+<button data-mode="cathedral" aria-pressed="false">Cathedral</button>
+</div>
+<div class="level">
+<div class="lhead"><span>Input level</span><span><b id="db">Off</b></span></div>
+<div class="meter" id="meter" role="meter" aria-label="Input level in decibels" aria-valuemin="-60" aria-valuemax="0" aria-valuenow="-60"><div class="fill" id="fill"></div><div class="peak" id="peak"></div></div>
+<div class="scale" aria-hidden="true"><span>-60</span><span>-40</span><span>-20</span><span>0 dB</span></div>
+</div>
+<button class="mic" id="mic" aria-pressed="false">Turn on microphone</button>
+<p class="note" id="status" aria-live="polite">Microphone is off. Use headphones, or your speakers will feed back into the microphone.</p>
+</div></div>
+</section>
+
+
+<section class="slide synth" aria-label="Synthesis Lab">
+<div class="stext">
+<h2 tabindex="-1">The Synthesis Lab</h2>
+<p>In 1948 Hugh Le Caine built the Electronic Sackbut, one of the first instruments to let a player shape electronic sound by hand. Play the keys and turn the knobs to shape the sound yourself.</p>
+</div>
+<div class="knobs" role="group" aria-label="Controls">
+<div class="kn"><div class="dial" id="k1" role="slider" tabindex="0" aria-labelledby="l1" aria-valuemin="0" aria-valuemax="100"><i></i></div><span class="kl" id="l1">Timbre</span><span class="kv" id="v1"></span></div>
+<div class="kn"><div class="dial" id="k2" role="slider" tabindex="0" aria-labelledby="l2" aria-valuemin="0" aria-valuemax="100"><i></i></div><span class="kl" id="l2">Filter</span><span class="kv" id="v2"></span></div>
+<div class="kn"><div class="dial" id="k3" role="slider" tabindex="0" aria-labelledby="l3" aria-valuemin="0" aria-valuemax="100"><i></i></div><span class="kl" id="l3">Octave</span><span class="kv" id="v3"></span></div>
+<div class="kn"><div class="dial" id="k4" role="slider" tabindex="0" aria-labelledby="l4" aria-valuemin="0" aria-valuemax="100"><i></i></div><span class="kl" id="l4">Glide</span><span class="kv" id="v4"></span></div>
+<div class="kn"><div class="dial" id="k7" role="slider" tabindex="0" aria-labelledby="l7" aria-valuemin="0" aria-valuemax="100"><i></i></div><span class="kl" id="l7">Attack</span><span class="kv" id="v7"></span></div>
+<div class="kn"><div class="dial" id="k8" role="slider" tabindex="0" aria-labelledby="l8" aria-valuemin="0" aria-valuemax="100"><i></i></div><span class="kl" id="l8">LFO</span><span class="kv" id="v8"></span></div>
+<div class="kn"><div class="dial" id="k5" role="slider" tabindex="0" aria-labelledby="l5" aria-valuemin="0" aria-valuemax="100"><i></i></div><span class="kl" id="l5">Formant depth</span><span class="kv" id="v5"></span></div>
+<div class="kn"><div class="dial" id="k6" role="slider" tabindex="0" aria-labelledby="l6" aria-valuemin="0" aria-valuemax="100"><i></i></div><span class="kl" id="l6">Formant pitch</span><span class="kv" id="v6"></span></div>
+</div>
+<div class="keys" id="keys" aria-label="Keyboard"></div>
+</section>
+
+
+<section class="slide speed" id="speed" aria-label="Speed and pitch">
+<div class="stext2">
+<h2 tabindex="-1">Speed and pitch</h2>
+<p>Pitch is how fast a sound wave vibrates. A record plays those vibrations back at a set speed. </p>
+<p class="hint2">Drag the record to spin it. Pick and choose from the tracks below.</p>
+<div class="why"><h3>Why it matters</h3><p>If a turntable, tape machine or digital player runs too fast or slow, the pitch shifts with it, which is why they are built to hold exact speeds.</p></div>
+<p class="note2" id="phnote" hidden>The audio files could not be loaded, so a placeholder sound is playing.</p>
+</div>
+<div class="plat" id="plat">
+<div class="disc" id="r1" role="slider" tabindex="0" aria-label="Record. Drag to spin it, or use the arrow keys." aria-valuemin="-4" aria-valuemax="4" aria-valuenow="0"><div class="lab"><span id="labname">Track #1</span></div></div>
+</div>
+<div class="picker" role="group" aria-label="Choose a record">
+<button class="pick" data-i="0" aria-pressed="true"><span class="mini" style="--lab:#e0642a"></span>Track #1</button>
+<button class="pick" data-i="1" aria-pressed="false"><span class="mini" style="--lab:#e8b44c"></span>Track #2</button>
+<button class="pick" data-i="2" aria-pressed="false"><span class="mini" style="--lab:#f1dfb8"></span>Track #3</button>
+</div>
+<p class="trcredit">Tracks #1 to #3 by Dylan Levisen</p>
+</section>
+
+
+<section class="slide tlslide" aria-label="Timeline">
+<h2 class="sr" tabindex="-1">A short history of listening</h2>
+<iframe id="tl" title="Timeline of sound technology" data-src="https://cdn.knightlab.com/libs/timeline3/latest/embed/index.html?source=v2%3A2PACX-1vSy3eCaQqOYQIrz5nWrrg51wZP45_D2_lFHczhUnrLd_x5qf7LaBcnrMK7JeGYCcT9fX5Ih399M3QUs&font=Default&lang=en&initial_zoom=2&width=100%25&height=650" width="100%" height="100%" allowfullscreen webkitallowfullscreen mozallowfullscreen frameborder="0"></iframe>
+</section>
+
+</main>
+
+<p class="credit" id="credit">Photo by Dylan Levisen, Oct. 2026</p>
+<nav class="controls" aria-label="Slides">
+<button id="back" hidden>&larr; Back</button>
+<span id="count" aria-live="polite"></span>
+<button id="next">Next &rarr;</button>
+</nav>
+<script src="app.js"></script>
+<script src="synth.js"></script>
+<script src="audio-data.js"></script>
+<script src="speed.js"></script>
+</body>
+</html>
